@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vlog 素材分析与亮点横评</title>
+<style>
+:root{--ink:#e7edf4;--muted:#9aa9bc;--bg:#0e141e;--panel:#161f2c;--line:#2a3647;--accent:#8de4c5;--gold:#ffc976}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}
+button{cursor:pointer;background:#223044;border:1px solid #354960;color:var(--ink);border-radius:7px;padding:8px 12px}button:hover,button.active{background:#254b46;border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}button.primary{background:var(--accent);color:#102b24;border-color:var(--accent)}input,select{background:#101925;color:var(--ink);border:1px solid var(--line);padding:8px;border-radius:7px}
+header{padding:25px 32px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px}h1{font-size:25px;letter-spacing:-.5px;margin:0}p{margin:7px 0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--accent)}h2{font-size:18px;margin:0 0 10px}h3{font-size:14px;margin:12px 0 6px}
+.stats{display:flex;gap:30px}.stats strong{font-size:24px;display:block}.stats span{font-size:11px;color:var(--muted)}
+.bar{padding:14px 32px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}.bar .spacer{flex:1}.notice{margin:12px 32px;padding:10px 14px;background:#1b2634;border-left:3px solid var(--gold);color:#bbc7d6;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(300px,35%) minmax(0,1fr);gap:18px;padding:10px 32px 30px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;min-width:0}.list-panel{padding:14px;max-height:calc(100vh - 235px);overflow:auto}.list-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.scene{display:grid;grid-template-columns:82px minmax(0,1fr);gap:11px;padding:11px 7px;border-bottom:1px solid var(--line);cursor:pointer;border-left:3px solid transparent}.scene:hover{background:#1d2a3d}.scene.selected{background:#203537;border-left-color:var(--accent)}.scene img{width:82px;height:70px;object-fit:contain;background:#10161e;border-radius:5px}.scene strong{font-size:13px}.scene small{color:var(--muted);display:block}.tag{display:inline-block;font-size:11px;border-radius:4px;padding:2px 7px;background:#273549;color:#bdcbe0;margin-right:5px}.tag.good{background:#214338;color:var(--accent)}.tag.warn{background:#483928;color:var(--gold)}.summary{font-size:12px;color:#b6c3d2;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.detail{padding:20px}.detail-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.media{display:grid;grid-template-columns:1fr 1fr;gap:15px}.media figure{margin:0;min-width:0}.media video,.media img{width:100%;height:340px;object-fit:contain;background:#0a1018;border-radius:8px}figcaption{font-size:11px;color:var(--muted);margin:4px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.timeline{height:24px;border-radius:5px;background:#273144;position:relative;margin-top:8px;overflow:hidden}.mark{position:absolute;height:100%;background:#65b79c}.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}.description{padding:12px 15px;background:#101a28;border-radius:7px;margin:12px 0;line-height:1.8}.reason{padding:12px;background:#1d332f;border-radius:7px;color:#cbe4db}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}.metric{padding:10px;background:#101a28;border-radius:6px}.metric strong{display:block;font-size:19px}.metric span{font-size:11px;color:var(--muted)}details{border-top:1px solid var(--line);padding:10px 0}summary{cursor:pointer;color:#afc8df}pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:11px;color:#adbed1}.table-panel{margin:10px 32px 30px;padding:15px;overflow:auto}table{border-collapse:collapse;width:100%;min-width:1140px;font-size:12px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px;vertical-align:top}th{color:var(--muted);position:sticky;top:0;background:var(--panel)}td img{width:85px;height:65px;object-fit:contain}.desc-cell{max-width:320px;min-width:220px}.row-good{background:#172c29}.weights{display:flex;gap:18px;flex-wrap:wrap;padding:14px 32px}.weights label{font-size:11px;color:var(--muted);display:grid;gap:3px}.weights input{width:100px}.bottom-note{margin:0 32px 24px;font-size:12px;color:var(--muted)}[hidden]{display:none!important}dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;width:min(1200px,95vw);max-height:94vh;overflow:auto}dialog::backdrop{background:#000b}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.compare-grid video{width:100%;height:360px;object-fit:contain;background:#0a1018}.compare-grid p{color:#bdcadb}.error{color:var(--gold)}
+@media(min-width:1500px){.media video,.media img{height:410px}}@media(max-width:950px){header{align-items:flex-start;flex-direction:column}.layout{grid-template-columns:1fr}.list-panel{max-height:340px}.media video,.media img{height:280px}.stats{gap:22px}}@media(max-width:600px){header,.bar{padding:16px}.layout{padding:10px 16px}.notice,.table-panel{margin:12px 16px}.weights{padding:14px 16px}.media,.compare-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}.stats strong{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.stats{flex-wrap:wrap}.sheets-panel{margin:10px 32px 30px;padding:20px}.sheet-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}.sheet-card{margin:0;padding:12px;border:1px solid var(--line);border-radius:8px;background:#101a28}.sheet-card img{width:100%;height:270px;object-fit:contain;cursor:zoom-in;background:#0a1018}.sheet-card button{margin-top:8px}#sheetDialog{width:min(1080px,95vw)}#sheetLarge{display:block;max-width:100%;width:auto;height:auto;max-height:78vh;margin:auto;object-fit:contain}@media(max-width:600px){.sheets-panel{margin:12px 16px}}
+.review-panel{margin:10px 32px 30px;padding:18px;overflow:auto}.review-table{min-width:1200px}.review-table td{max-width:270px;overflow-wrap:anywhere}.review-table img{width:110px;height:80px;object-fit:contain}.tool-wrap{overflow:auto;margin:12px 0}.tool-table{min-width:630px;width:100%;font-size:12px}.tool-table td{max-width:230px;overflow-wrap:anywhere}.tool-table button{font-size:11px;padding:5px 8px}.tool-detail{padding:14px;border:1px solid #426777;border-radius:8px;background:#101a28;margin:12px 0}.coverage{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.coverage .tag{padding:5px 8px}.scene-tools{font-size:11px;color:#a8cbbf;margin:4px 0}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.review-table small{color:var(--muted);display:block}.mini-clip{display:block;color:var(--accent);font-size:11px}.back-link{margin-bottom:12px}@media(max-width:600px){.review-panel{margin:12px 16px}}
+.source-guide{margin:12px 32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.source-guide section{padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.source-guide p{font-size:12px}.rule-settings{margin:12px 32px;padding:10px 14px;background:#131e2b;border:1px solid var(--line);border-radius:8px}.rule-settings .weights{padding:12px 0}.rule-settings p{font-size:12px}.vision-opinion{padding:12px 15px;background:#202c3b;border-left:3px solid #8cafd8;margin:12px 0}.read-status{padding:12px 15px;background:#302b25;border-left:3px solid var(--gold);margin:12px 0}.source-label{font-size:11px;color:var(--accent)}@media(max-width:700px){.source-guide{grid-template-columns:1fr}.source-guide,.rule-settings{margin:12px 16px}}
+.review-panel{background:transparent;border:0;padding:0;overflow:visible}.waterfall{columns:3 330px;column-gap:18px}.review-card{break-inside:avoid;display:inline-block;width:100%;margin:0 0 18px;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}.review-card-header,.review-card-body{padding:16px}.review-card-header h2{margin-bottom:3px}.source-filename{font-size:11px;overflow-wrap:anywhere;color:var(--muted)}.review-media{display:flex;justify-content:center;background:#101722}.review-media video{width:100%;height:auto;max-height:520px;object-fit:contain}.review-media.portrait video{height:400px;width:auto;max-width:100%}.verdict{font-size:18px;font-weight:700;margin:4px 0 8px;color:var(--accent)}.verdict.incomplete{color:var(--gold)}.verdict.none{color:#c1cbd7}.verdict-sub{font-size:12px;color:var(--muted)}.highlight-item{padding:12px;background:#102822;border:1px solid #355b4f;border-radius:8px;margin:10px 0}.highlight-item.excluded{opacity:.55;background:#242731;border-color:#3c4250}.highlight-time{font-size:16px;color:var(--accent)}.highlight-item p{font-size:13px;color:#c4d8d1}.highlight-item small{display:block;color:var(--muted)}.highlight-item .actions button{font-size:12px;padding:6px 9px}.review-card .tool-table{min-width:540px}.card-tools summary{font-size:12px}.card-tools p{font-size:12px}.card-tools select{max-width:100%;margin:8px 0}.source-explanation{margin:10px 32px;padding:8px 0}.source-explanation .source-guide{margin:10px 0}.montage-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:16px}.montage-video{width:100%;height:470px;object-fit:contain;background:#080e16}.montage-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:12px 0}.montage-controls input{flex:1;min-width:130px}.montage-list{max-height:570px;overflow:auto}.montage-list button{display:block;width:100%;margin-bottom:8px;text-align:left;overflow-wrap:anywhere}.montage-list small{display:block;color:var(--muted)}#montagePreload{display:none}.playlist-status{font-size:13px;color:var(--muted);min-height:22px}.review-card button{max-width:100%}@media(max-width:800px){.montage-grid{grid-template-columns:1fr}.montage-video{height:320px}.montage-list{max-height:200px}}@media(max-width:600px){.source-explanation{margin:10px 16px}.review-media.portrait video{height:360px}}
+</style></head>
+<body>
+<header><div><div class="eyebrow">VLOG REVIEW · CONCLUSIONS FIRST</div><h1>素材审片与亮点初稿</h1><p>先看哪个素材、找到什么亮点、为什么推荐；工具返回放在详情里。</p></div><div class="stats" id="stats"></div></header>
+<nav class="bar" aria-label="报告视图"><button id="review" class="active">瀑布流审片</button><button id="playMontage" class="primary">播放亮点合集</button><button id="all">场景细查</button><button id="sheets">拼图总览</button><button id="best">亮点建议</button><button id="table">横向对比</button><span class="spacer"></span><input id="search" placeholder="搜索描述、物体、工具、状态、素材编号" aria-label="搜索"><select id="videoFilter" aria-label="素材筛选"><option value="">全部素材</option></select><select id="resultFilter" aria-label="结果状态筛选"><option value="">全部结果</option><option value="missing_caption">缺模型描述</option><option value="local_problem">本地工具不可用</option><option value="transcript">有转写</option><option value="no_faces">采样未检出人脸</option><option value="no_audio">无音轨</option><option value="highlight">仅亮点建议</option></select><button id="export">导出亮点记录</button></nav>
+<div class="notice" id="notice"></div>
+<details class="source-explanation"><summary>查看数据来源和评估范围说明</summary><div class="source-guide" aria-label="数据来源说明">
+<section><strong>1. 本地工具测量</strong><p id="localSourceSummary"></p></section>
+<section><strong>2. 我的读图描述与意见</strong><p id="visionSourceSummary"></p></section>
+<section><strong>3. 程序生成的推荐</strong><p>本地加权，不是新的模型调用。默认只在已有读图评价的场景里筛选；本地结果完整不等于读图意见也已取得。</p></section>
+</div></details>
+<details class="rule-settings" id="ruleSettings"><summary>调整推荐规则：区分读图主观意见和本地测量</summary>
+<p>“动作可辨性”和“画面辨识度”是我读图后的主观意见，0–1 只是实验刻度，不来自 YOLO / CLIP / MediaPipe，也不是置信概率。美学组和质量来自本地工具。缺少任一启用项时不计算可比较的推荐分。</p>
+<section class="weights" aria-label="本地评分参数">
+<label>读图意见：动作可辨性权重<input id="wa" type="number" min="0" max="10" step=".5" value="2"></label>
+<label>读图意见：画面辨识度权重<input id="wd" type="number" min="0" max="10" step=".5" value="1"></label>
+<label>本地测量：美学组权重<input id="we" type="number" min="0" max="10" step=".5" value=".5"></label>
+<label>本地测量：画面质量权重<input id="wq" type="number" min="0" max="10" step=".5" value=".5"></label>
+<label>亮点阈值<input id="threshold" type="number" min="0" max="1" step=".05" value=".65"></label>
+<label>最长取段 / 秒<input id="duration" type="number" min=".5" max="30" step=".5" value="4"></label>
+<button id="recalculate">本地重算</button><span id="status" role="status"></span>
+</section>
+</details>
+<main class="layout" id="layout"><section class="panel list-panel"><div class="list-head"><strong id="listTitle">场景索引</strong><span id="count" class="tag"></span></div><div id="list"></div></section><section class="panel detail" id="detail"></section></main>
+<section class="panel table-panel" id="tablePanel" hidden></section>
+<section class="panel sheets-panel" id="sheetsPanel" hidden></section>
+<section class="panel review-panel" id="reviewPanel"></section>
+<div class="bottom-note" id="usage"></div>
+<dialog id="compare"><div class="detail-top"><h2>两段横向比较</h2><button id="closeCompare">关闭</button></div><div class="compare-grid" id="compareContent"></div></dialog>
+<dialog id="sheetDialog"><div class="detail-top"><h2 id="sheetTitle">场景拼图</h2><button id="closeSheet">关闭大图</button></div><img id="sheetLarge" alt="场景完整拼图"></dialog>
+<dialog id="montageDialog"><div class="detail-top"><div><h2 id="montageTitle">亮点合集临时预览</h2><p>网页按素材编号和原视频时间连续播放区间，没有导出或拼接新视频。</p></div><button id="closeMontage">关闭预览</button></div>
+<div class="montage-grid"><section><video id="montagePlayer" class="montage-video" playsinline preload="auto"></video><video id="montagePreload" preload="auto" muted></video>
+<div class="montage-controls"><button id="montagePrev">上一段</button><button id="montageToggle">暂停</button><button id="montageNext">下一段</button><button id="montageMute">静音</button><button id="montageFullscreen">全屏</button></div>
+<div class="montage-controls"><input id="montageSeek" type="range" min="0" max="1" step=".01" value="0" aria-label="合集总进度"><span id="montageClock">0.0 / 0.0 秒</span></div>
+<p id="montagePosition"></p><p id="montageMessage" class="playlist-status" role="status"></p></section><section id="montageList" class="montage-list" aria-label="合集片段队列"></section></div></dialog>
+<script>
+const DATA = __REPORT_DATA__;
+const $=id=>document.getElementById(id);
+const text=(tag,value,parent,cls)=>{const n=document.createElement(tag);n.textContent=value;if(cls)n.className=cls;parent.append(n);return n};
+const seconds=n=>Number(n).toFixed(2);
+const scenes=new Map(DATA.report.segments.map(s=>[s.id,s]));
+const videoNames=[...new Set(DATA.report.segments.map(s=>s.video))];
+const videoNumber=path=>String(videoNames.indexOf(path)+1).padStart(2,'0');
+let view='review',selected=DATA.report.segments[0]?.id,rows=[],compareId=null,cutoff=null,player=null,selectedTool=null;
+const blobURLs=new Map();
+const reviewDecisions=new Map();
+let montageQueue=[],montageIndex=0,montageToken=0,montageAdvancing=false,montageFinished=false,montageFrame=null,montageSeeking=false;
+const toolNames={clip:'CLIP 标签',yolo:'YOLO 物体',places:'Places365 场景',face:'MediaPipe 人脸',nima:'NIMA 美学',laion:'LAION 美学',clipiqa:'CLIP-IQA 质量',audio:'音频 / VAD',whisper:'Whisper 转写'};
+const translations={'beach':'海边','mountains':'山地','city street':'城市街道','temple':'寺庙','restaurant':'餐厅','swimming pool':'游泳池','forest':'树林','hotel room':'酒店房间','sunset':'日落','night scene':'夜景','people smiling':'人物微笑','a person jumping':'人物跳跃','people eating food':'吃东西','people swimming':'游泳','aerial landscape':'航拍风景','people walking':'走路','a close-up of food':'食物特写','a boat on water':'水上船只','people talking':'交谈','a sharp clear image':'清晰画面','a blurry image':'模糊画面','an overexposed image':'过曝画面','a dark image':'偏暗画面','a colorful image':'色彩丰富','person':'人','chair':'椅子','bench':'长椅','tv':'屏幕','backpack':'背包','handbag':'手提包','bottle':'瓶子'};
+const translate=value=>translations[value]||value;
+const sum=values=>values.reduce((a,b)=>a+b,0);
+const avg=values=>values.length?sum(values)/values.length:null;
+function field(s,name){return s.fields[name]?.status==='ok'?s.fields[name].data:null}
+function toolInfo(s,name){
+ const f=s.fields[name],module=DATA.report.modules[name]||{},d=field(s,name);
+ if(!d){
+  const reason=f?.error||module.error||'索引没有该工具的结果，无法判定是否运行。';
+  const unavailable=f?.status==='unavailable'||module.status==='unavailable';
+  return {status:unavailable?'未推理 / 不可用':f?.status==='failed'?'运行失败':'无执行记录',result:'没有模型结果',
+   note:name==='places'&&unavailable?'权重下载失败：TLS 连接异常，未能加载模型。不是画面中没有场景。':reason,error:reason,seconds:f?.seconds??null};
+ }
+ const base={status:'运行成功',seconds:f.seconds??null};
+ if(name==='places')return {...base,result:d.matches.map(m=>`${translate(m.label)} ${m.model_score.toFixed(3)}`).join(' / '),note:module.backend==='onnxruntime'?'365 类场景匹配；当前使用经 SHA-256 校验的第三方 ONNX 转换权重，CPU 推理。不是已核实的场所名称。':'365 类场景模型匹配，不是已核实的场所名称。'};
+ if(name==='clip'){const matches=d.groups.content||[];return {...base,result:matches.map(t=>`${translate(t.label)} ${t.similarity.toFixed(3)}`).join(' / '),note:'预设提示词匹配的片段均值，不是概率或经核实的场景事实。提示词覆盖有限。'}}
+ if(name==='yolo'){const objects=Object.entries(d.max_observed_count);return {...base,result:objects.length?objects.map(([k,v])=>`${translate(k)} ×${v}`).join('；'):'9 张采样未检测到已知 COCO 物体',note:'数量是采样帧峰值，不是视频内唯一人数。未检出不是工具失败。'}}
+ if(name==='face'){const max=Math.max(0,...d.frames.map(f=>f.faces)),smile=Math.max(0,...d.frames.flatMap(f=>f.smile_signals));return {...base,result:max?`人脸峰值 ${max}；微笑线索峰值 ${smile.toFixed(3)}`:'9 张采样帧未检测到人脸',note:'未检出不代表整段无人；不识别身份，微笑线索不是情绪判断。'}}
+ if(['nima','laion','clipiqa'].includes(name))return {...base,result:`原生均值 ${d.mean.toFixed(3)} · ${d.per_frame.length} 帧`,note:name==='clipiqa'?'质量辅助指标，不是内容价值。': '原生美学模型输出，不是高光概率；与其他模型不可直接比较原生刻度。'};
+ if(name==='audio'){
+  if(!d.has_audio)return {...base,result:'无音轨：语音、节拍等不适用',note:'音轨检查正常完成，没有伪造音频特征。'};
+  const speech=sum(d.speech_regions.map(r=>r.end-r.start));
+  return {...base,result:`RMS ${d.rms_mean.toFixed(4)}；峰值 ${d.peak.toFixed(3)}；语音 ${speech.toFixed(2)}s；节拍候选 ${d.tempo_candidate_bpm} BPM`,note:'VAD 语音区域为片段相对时间；节拍候选不证明存在音乐。'};
+ }
+ if(name==='whisper'){
+  if(d.transcript.length)return {...base,result:d.transcript.map(t=>t.text).join(' '),note:`${d.transcript.length} 条本地转写，可能误识别；时间相对于片段。`};
+  if(d.reason==='Whisper returned no text after VAD detected speech')return {...base,status:'推理完成 / 返回空文本',result:'VAD 检出语音，但 Whisper 没有生成文字',note:'已保留空输出原因；不能把这段当作无语音或成功转写。'};
+  return {...base,status:'检查完成 / 跳过转写',result:d.reason==='no audio'?'无音轨，跳过转写':d.reason==='VAD found no speech'?'VAD 未检测到语音，跳过转写':'转写没有生成非空文本',note:'这是明确的检查或空输出结果，不等于工具没有返回。'};
+ }
+ return {...base,result:JSON.stringify(d),note:'模型原始结果。'};
+}
+function media(id,type){
+ const key=id+':'+type;if(blobURLs.has(key))return blobURLs.get(key);
+ const uri=DATA.media[id][type];if(type!=='preview')return uri;
+ const raw=atob(uri.split(',')[1]),chunks=[];for(let i=0;i<raw.length;i+=65536){chunks.push(Uint8Array.from(raw.slice(i,i+65536),c=>c.charCodeAt(0)))}
+ const url=URL['createObjectURL'](new Blob(chunks,{type:'video/mp4'}));blobURLs.set(key,url);return url;
+}
+function fullVideo(path){
+ const key='full:'+path;if(blobURLs.has(key))return blobURLs.get(key);
+ const uri=DATA.videos[path].preview,raw=atob(uri.split(',')[1]),chunks=[];
+ for(let i=0;i<raw.length;i+=65536)chunks.push(Uint8Array.from(raw.slice(i,i+65536),c=>c.charCodeAt(0)));
+ const url=URL['createObjectURL'](new Blob(chunks,{type:'video/mp4'}));blobURLs.set(key,url);return url;
+}
+function pauseOthers(except){for(const video of document.querySelectorAll('video'))if(video!==except)video.pause()}
+function sourceScenes(path){return [...scenes.values()].filter(s=>s.video===path).sort((a,b)=>a.start-b.start)}
+function sceneNumber(s){return sourceScenes(s.video).findIndex(item=>item.id===s.id)+1}
+function kept(row){return reviewDecisions.get(row.id)!==false}
+function acceptedCandidates(path=null){return rows.filter(r=>r.candidate&&kept(r)&&(!path||r.video===path)).sort((a,b)=>videoNames.indexOf(a.video)-videoNames.indexOf(b.video)||a.start-b.start)}
+function weights(){return {action:Number($('wa').value),distinctiveness:Number($('wd').value),aesthetics:Number($('we').value),quality:Number($('wq').value)}}
+function recalculate(){
+ const w=weights(),threshold=Number($('threshold').value),duration=Number($('duration').value);
+ if(Object.values(w).some(n=>!Number.isFinite(n)||n<0||n>10)||Object.values(w).reduce((a,b)=>a+b,0)<=0||!Number.isFinite(threshold)||threshold<0||threshold>1||!Number.isFinite(duration)||duration<.5||duration>30){$('status').textContent='请检查权重、阈值和取段时长。';return false}
+ rows=DATA.report.segments.map(s=>{
+  const active=Object.entries(w).filter(([k,v])=>v>0),known=active.filter(([k])=>k in s.signals);
+  const denominator=known.reduce((sum,[k,v])=>sum+v,0);
+  const missing=active.filter(([k])=>!(k in s.signals)).map(([k])=>k);
+  const score=denominator&&!missing.length?known.reduce((sum,[k,v])=>sum+s.signals[k]*v,0)/denominator:null;
+  let start=s.start,end=s.end,method='场景居中窗口，未定位具体动作';
+  if(s.cloud?.events?.length){const event=[...s.cloud.events].sort((a,b)=>(b.end-b.start)-(a.end-a.start))[0];start=Math.max(start,event.start-.4);end=Math.min(end,event.end+.4);method='根据拼图可见事件粗定位，前后各加 0.4 秒'}
+  if(end-start>duration){const center=(start+end)/2;start=center-duration/2;end=center+duration/2}
+  return {id:s.id,video:s.video,score,missing,start,end,method,candidate:score!==null&&score>=threshold&&missing.length===0};
+ }).sort((a,b)=>(b.score??-1)-(a.score??-1));
+ const accepted=[];for(const r of rows){if(r.candidate&&accepted.some(p=>p.video===r.video&&r.start<p.end&&p.start<r.end)){r.candidate=false;r.overlap=true}if(r.candidate)accepted.push(r)}
+ $('status').textContent=`${accepted.length} 段${localOnly()?'本地画质候选（不判断内容）':'读图亮点初稿（仅已读场景）'} · 程序加权`;
+ return true;
+}
+function filtered(){
+ const terms=$('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean),video=$('videoFilter').value,status=$('resultFilter').value;
+ let result=rows.filter(r=>{
+  const s=scenes.get(r.id),infos=Object.keys(toolNames).map(name=>({name:toolNames[name],...toolInfo(s,name)}));
+  const indexed=JSON.stringify([label(s),s.video,description(s),s.fields.clip?.data.groups,infos]).toLowerCase().replace(/\s/g,'');
+  const match=!status||(status==='missing_caption'&&!s.cloud)||(status==='local_problem'&&infos.some(info=>info.status.includes('不可用')||info.status==='运行失败'||info.status==='无执行记录'))||(status==='transcript'&&field(s,'whisper')?.transcript.length>0)||(status==='no_faces'&&field(s,'face')&&!field(s,'face').frames.some(f=>f.faces))||(status==='no_audio'&&field(s,'audio')?.has_audio===false)||(status==='highlight'&&r.candidate);
+  return (!video||r.video===video)&&terms.every(term=>indexed.includes(term))&&match&&(view!=='best'||r.candidate);
+ });
+ if(['all','sheets','review'].includes(view))result.sort((a,b)=>videoNames.indexOf(a.video)-videoNames.indexOf(b.video)||scenes.get(a.id).start-scenes.get(b.id).start);
+ return result;
+}
+function label(s){return `素材 ${videoNumber(s.video)} · ${seconds(s.start)}–${seconds(s.end)}s`}
+function localOnly(){const w=weights();return w.action===0&&w.distinctiveness===0}
+function scoreLabel(row){return row.score===null?'不计算推荐分（缺少启用项）':`${localOnly()?'本地画质':'读图意见＋本地辅助'}加权 ${row.score.toFixed(3)}`}
+function readState(s){return s.cloud?'图片已读入，有描述':s.cloud_status==='image_reader_blocked'?'读取请求被工具拒绝':'没有匹配的读图记录'}
+function description(s){return s.cloud?.description||(s.cloud_status==='image_reader_blocked'?'拼图已生成。读取请求已发出，但工具返回拒绝，图片没有进入我的视觉上下文，因此这次没有描述。下面本地分析结果不受影响。':'拼图已生成，但缓存没有对应的读图结果；不能宣称模型已收到或已评价。')}
+function badge(row){return row.candidate?(localOnly()?'本地画质候选':'读图亮点初稿'):row.missing.length?'本地结果可查看 / 无读图推荐':row.overlap?'同源重叠备选':'备选场景'}
+function render(){
+ const list=filtered();$('count').textContent=`${list.length} / ${rows.length}`;
+ $('listTitle').textContent=view==='best'?(localOnly()?'本地画质候选':'读图亮点初稿（仅已读场景）'):'全部场景索引';
+ $('all').classList.toggle('active',view==='all');$('best').classList.toggle('active',view==='best');$('table').classList.toggle('active',view==='table');
+ $('sheets').classList.toggle('active',view==='sheets');
+ $('review').classList.toggle('active',view==='review');
+ $('layout').hidden=['table','sheets','review'].includes(view);$('tablePanel').hidden=view!=='table';$('sheetsPanel').hidden=view!=='sheets';$('reviewPanel').hidden=view!=='review';$('list').replaceChildren();
+ for(const row of list){
+  const s=scenes.get(row.id),item=document.createElement('div');item.className='scene'+(s.id===selected?' selected':'');item.tabIndex=0;item.setAttribute('role','button');item.setAttribute('aria-label',label(s));
+  const img=document.createElement('img');img.src=media(s.id,'cover');img.alt=label(s);item.append(img);
+  const body=document.createElement('div');text('strong',label(s),body);text('small',`${scoreLabel(row)} · ${s.width>s.height?'横屏':'竖屏'}`,body);
+  text('span',badge(row),body,'tag '+(row.candidate?'good':row.missing.length?'warn':''));
+  const yolo=field(s,'yolo'),face=field(s,'face'),speech=field(s,'whisper');
+  text('div',`本地 ${Object.keys(toolNames).filter(n=>field(s,n)).length}/9 有结果 · 人数峰值 ${yolo?(yolo.max_observed_count.person??0):'未知'} · 人脸峰值 ${face?Math.max(0,...face.frames.map(f=>f.faces)):'未知'} · 转写 ${speech?speech.transcript.length:'未知'} 条`,body,'scene-tools');
+  text('div',description(s),body,'summary');item.append(body);
+  item.onclick=()=>select(s.id);item.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();select(s.id)}};$('list').append(item);
+ }
+ if(!list.some(r=>r.id===selected))selected=list[0]?.id;
+ renderDetail();if(view==='table')renderTable(list);if(view==='sheets')renderSheets(list);if(view==='review')renderReview(list);
+ const candidates=rows.filter(r=>r.candidate),accepted=acceptedCandidates();
+ $('stats').replaceChildren();for(const [value,name] of [[videoNames.length,'素材'],[new Set(candidates.map(r=>r.video)).size,'素材有亮点建议'],[candidates.length,'亮点候选'],[accepted.length,'参与合集'],[sum(accepted.map(r=>r.end-r.start)).toFixed(1)+'s','合集时长']]){const div=document.createElement('div');text('strong',String(value),div);text('span',name,div);$('stats').append(div)}
+ $('playMontage').disabled=!accepted.length;
+ $('notice').textContent=`先逐个素材检查结论与推荐理由，再播放候选区间。不采用的候选会从临时合集排除。当前建议只覆盖取得读图意见的场景；未取得描述的素材标为“暂不能判断”，不当作“没有亮点”。`;
+}
+function navigate(nextView,id=selected,tool=null){
+ const params=new URLSearchParams({view:nextView});if(id)params.set('scene',id);if(tool)params.set('tool',tool);
+ history.pushState(null,'','#'+params.toString());applyRoute();
+}
+function applyRoute(){
+ const params=new URLSearchParams(location.hash.slice(1)),requested=params.get('view')||'review';
+ view=['review','all','sheets','best','table'].includes(requested)?requested:'review';
+ if(scenes.has(params.get('scene')))selected=params.get('scene');
+ selectedTool=Object.hasOwn(toolNames,params.get('tool'))?params.get('tool'):null;
+ render();
+}
+function select(id){navigate(view,id)}
+function play(row,full=false){
+ if(!player)return;cutoff=full?null:row.end-scenes.get(row.id).start;
+ player.currentTime=full?0:row.start-scenes.get(row.id).start;
+ player.play().catch(error=>{$('status').textContent='播放失败：'+error.message});
+}
+function renderDetail(){
+ if(player)player.pause();player=null;cutoff=null;$('detail').replaceChildren();
+ const s=scenes.get(selected),row=rows.find(r=>r.id===selected);
+ if(!s){text('h2','没有符合筛选的场景',$('detail'));text('p','可以切回全部素材，或降低阈值。',$('detail'));return}
+ const parent=$('detail'),top=document.createElement('div');top.className='detail-top';
+ const back=text('button','返回审片总览',parent,'back-link');back.onclick=()=>navigate('review');
+ const title=document.createElement('div');text('h2',label(s),title);text('p',s.video,title);top.append(title);text('span',badge(row),top,'tag '+(row.candidate?'good':'warn'));parent.append(top);
+ const box=document.createElement('div');box.className='media';
+ const vf=document.createElement('figure');player=document.createElement('video');player.controls=true;player.playsInline=true;player.preload='metadata';player.src=media(s.id,'preview');player.poster=media(s.id,'cover');vf.append(player);text('figcaption',`场景代理 · 保留原始 ${s.width}×${s.height} 画幅`,vf);
+ player.ontimeupdate=()=>{if(cutoff!==null&&player.currentTime>=cutoff){player.pause();cutoff=null}};
+ const cf=document.createElement('figure'),image=document.createElement('img');image.src=media(s.id,'contact');image.alt='按时间从左到右、从上到下排列的九帧拼图';image.style.cursor='zoom-in';image.onclick=()=>openSheet(s.id);cf.append(image);text('figcaption','拼图已生成 · 3×3 采样 · 点击查看大图',cf);box.append(vf,cf);parent.append(box);
+ const actions=document.createElement('div');actions.className='actions';
+ const full=text('button','播放原场景',actions);full.onclick=()=>play(row,true);
+ const clip=text('button',row.candidate?'播放候选区间':'播放浏览窗口',actions);clip.className='primary';clip.onclick=()=>play(row);
+ const compare=text('button',compareId&&compareId!==s.id?'与已选场景对比':'加入对比',actions);compare.onclick=()=>{if(compareId&&compareId!==s.id)openCompare(compareId,s.id);else{compareId=s.id;$('status').textContent='已选第一段，再点另一段的“与已选场景对比”。'}};
+ parent.append(actions);
+ const timeline=document.createElement('div');timeline.className='timeline';const mark=document.createElement('div');mark.className='mark';mark.style.left=(row.start-s.start)/(s.end-s.start)*100+'%';mark.style.width=(row.end-row.start)/(s.end-s.start)*100+'%';mark.title=`${seconds(row.start)}–${seconds(row.end)} 秒`;timeline.append(mark);parent.append(timeline);
+ const ticks=document.createElement('div');ticks.className='ticks';text('span',seconds(s.start)+'s',ticks);text('span',`标记 ${seconds(row.start)}–${seconds(row.end)}s`,ticks);text('span',seconds(s.end)+'s',ticks);parent.append(ticks);
+ text('h3','场景结论与推荐理由',parent);
+ text('div',row.score===null?'本场景没有取得读图意见，暂不能判断内容亮点。可查看原场景；程序居中浏览窗口不等于亮点。':`${badge(row)}。${s.cloud?.evaluation.reason||'仅根据本地美学和质量，不判断内容价值。'} ${row.method}。`,parent,'reason');
+ const evidence=document.createElement('details');evidence.id='sceneAnalysisDetails';evidence.open=!!selectedTool;
+ text('summary',`工具证据：${Object.keys(toolNames).length} 项结果与逐帧细节`,evidence);
+ text('h3','本地测量结果',evidence);
+ const metrics=document.createElement('div');metrics.className='metrics';metrics.id='localMetrics';
+ for(const [name,title] of [['yolo','采样人数峰值'],['nima','NIMA 原生均值'],['laion','LAION 原生均值'],['clipiqa','CLIP-IQA 原生均值']]){
+  const d=field(s,name),value=d?(name==='yolo'?(d.max_observed_count.person||0):d.mean):null,m=document.createElement('div');m.className='metric';
+  text('strong',value===null?'工具无返回':name==='yolo'?String(value):value.toFixed(3),m);text('span',title,m);text('small','来源：'+toolNames[name],m);metrics.append(m);
+ }evidence.append(metrics);
+ text('h3','场景描述',parent);text('div',description(s),parent,'description');
+ const readBox=document.createElement('section');readBox.className=s.cloud?'vision-opinion':'read-status';readBox.id='visionStatus';
+ text('strong',readState(s),readBox);
+ if(s.cloud){
+  text('p','下列数值是我看九宫格后给出的主观意见，不是本地工具测量，也不是置信概率。',readBox);
+  const opinions=document.createElement('details');opinions.id='visionOpinion';text('summary','查看读图主观意见及其定义',opinions);
+  text('p',`动作可辨性 ${s.cloud.evaluation.action_clarity.toFixed(2)}：九帧里可见动作是否容易辨认。原字段 action_clarity。`,opinions);
+  text('p',`画面辨识度 ${s.cloud.evaluation.visual_distinctiveness.toFixed(2)}：主体和画面特征是否容易区分。原字段 visual_distinctiveness。`,opinions);
+  text('p','来源：我实际读图后保存的 evaluation；不来自 CLIP、YOLO、Places365 或 MediaPipe。',opinions);text('p','主观理由：'+s.cloud.evaluation.reason,opinions);readBox.append(opinions);
+ }else if(s.cloud_status==='image_reader_blocked'){
+  text('p','不是任务漏发，也不是仍在排队。工具没有把这张图片提供给模型；本次没有读图意见，所以不显示两个“未知”分数。',readBox);
+  const error=document.createElement('details');text('summary','查看读取请求返回的错误',error);text('pre','The image contains non-compliant content',error);text('p','这是工具的拒绝消息；具体命中类别未返回，不能据此断言素材违规。',error);readBox.append(error);
+ }parent.append(readBox);
+ if(s.cloud?.uncertain?.length)text('p','不确定项：'+s.cloud.uncertain.join('；'),parent);
+ const tags=s.fields.clip?.data.groups?.content??[];text('p','本地 CLIP 匹配（不等于事实）：'+tags.map(t=>`${t.label} ${t.similarity}`).join(' / '),parent);
+ const transcript=s.fields.whisper?.data.transcript??[];text('p','本地转写（可能误识别）：'+(transcript.map(t=>t.text).join(' ')||s.fields.whisper?.data.reason||'无转写结果'),parent);
+ parent.append(evidence);renderTools(s,evidence);
+ for(const [title,value] of [['全部本地模块与原始数据',s.fields],['视觉评价、事件与来源',{source:s.cloud_source,status:s.cloud_status,caption:s.cloud}],['取段建议与缺失项',row]]){const d=document.createElement('details');text('summary',title,d);text('pre',JSON.stringify(value,null,2),d);parent.append(d)}
+}
+function renderTable(list){
+ const parent=$('tablePanel');parent.replaceChildren();text('h2','本地测量横向对比',parent);text('p','原生测量各列单独比较。我的读图意见另列来源，不把缺少读图意见显示成工具分数未知。',parent);
+ const table=document.createElement('table'),head=document.createElement('tr');for(const title of ['画面','素材 / 场景','我的读图状态与描述','本地 NIMA','本地 LAION','本地 CLIP-IQA','候选 / 浏览窗口','程序推荐来源','操作'])text('th',title,head);const thead=document.createElement('thead');thead.append(head);table.append(thead);
+ const tbody=document.createElement('tbody');for(const row of list){
+  const s=scenes.get(row.id),tr=document.createElement('tr');if(row.candidate)tr.className='row-good';const cell=document.createElement('td'),img=document.createElement('img');img.src=media(s.id,'cover');img.alt=label(s);cell.append(img);tr.append(cell);text('td',label(s),tr);
+  const caption=document.createElement('td');caption.className='desc-cell';text('strong',readState(s),caption);text('div',s.cloud?.description||'工具拒绝读图；本地测量仍完整。',caption);tr.append(caption);
+  for(const name of ['nima','laion','clipiqa'])text('td',field(s,name)?.mean.toFixed(3)||'工具无返回',tr);
+  text('td',`${seconds(row.start)}–${seconds(row.end)}s`,tr);text('td',scoreLabel(row),tr);
+  const action=document.createElement('td'),b=text('button','查看',action);b.onclick=()=>navigate('all',s.id);tr.append(action);tbody.append(tr);
+ }table.append(tbody);parent.append(table);
+}
+function renderReview(list){
+ const parent=$('reviewPanel');for(const video of parent.querySelectorAll('video'))video.pause();parent.replaceChildren();
+ text('h2','逐个素材审片：先看结论，再核对亮点',parent);
+ text('p','“不采用”会从临时合集中排除该段。审片选择仅保留在当前页面，刷新前请导出亮点记录；不会改动原有标注。',parent,'hint');
+ const wall=document.createElement('div');wall.className='waterfall';const visible=new Set(list.map(row=>row.video));
+ for(const path of videoNames){
+  if(!visible.has(path))continue;
+  const ss=sourceScenes(path),preferred=rows.filter(r=>r.video===path&&r.candidate).sort((a,b)=>a.start-b.start),withDescription=ss.filter(s=>s.cloud);
+  const representative=preferred.length?scenes.get(preferred[0].id):withDescription[0]||ss[0],meta=DATA.videos[path];
+  const card=document.createElement('article');card.className='review-card';card.dataset.video=path;
+  const header=document.createElement('div');header.className='review-card-header';
+  text('h2','素材 '+videoNumber(path),header);text('div',path,header,'source-filename');
+  const verdict=preferred.length?`找到 ${preferred.length} 个${localOnly()?'画质候选':'亮点建议'}`:!withDescription.length?'暂不能判断有没有亮点':withDescription.length<ss.length?'已读部分暂未筛出亮点':'本次暂未筛出亮点';
+  card.dataset.verdict=preferred.length?'suggested':!withDescription.length?'unassessed':withDescription.length<ss.length?'partial':'none';
+  text('div',verdict,header,'verdict '+(card.dataset.verdict==='unassessed'||card.dataset.verdict==='partial'?'incomplete':card.dataset.verdict==='none'?'none':''));
+  text('div',`${seconds(meta.duration)} 秒 · ${ss.length} 个场景 · 已有描述 ${withDescription.length}/${ss.length} · 候选来自 ${new Set(preferred.map(r=>r.id)).size} 个场景`,header,'verdict-sub');card.append(header);
+  const visual=document.createElement('div');visual.className='review-media'+(meta.height>meta.width?' portrait':'');
+  const video=document.createElement('video');video.controls=true;video.playsInline=true;video.preload='none';video.src=fullVideo(path);video.poster=media(representative.id,'cover');video.setAttribute('aria-label','素材 '+videoNumber(path)+' 完整代理预览');visual.append(video);card.append(visual);
+  let activeRange=null,cardFrame=null;
+  const watch=()=>{if(!video.isConnected)return;if(activeRange&&!video.paused&&video.currentTime>=activeRange.end){video.pause();activeRange=null}if(!video.paused)cardFrame=requestAnimationFrame(watch)};
+  video.onplay=()=>{pauseOthers(video);if(cardFrame!==null)cancelAnimationFrame(cardFrame);cardFrame=requestAnimationFrame(watch)};
+  const playRange=range=>{activeRange=range;video.currentTime=range?range.start:0;video.play().catch(error=>{$('status').textContent=error.message})};
+  const body=document.createElement('div');body.className='review-card-body';
+  const actions=document.createElement('div');actions.className='actions';const full=text('button','播放完整素材',actions);full.onclick=()=>playRange(null);
+  const own=text('button','连播本素材亮点',actions);own.disabled=!preferred.some(kept);own.onclick=()=>openMontage(path);body.append(actions);
+  if(preferred.length){
+   text('h3','亮点在哪里，为什么推荐',body);
+   for(const candidate of preferred){
+    const s=scenes.get(candidate.id),item=document.createElement('section');item.className='highlight-item'+(kept(candidate)?'':' excluded');item.dataset.clip=candidate.id;
+    text('strong',`${seconds(candidate.start)}–${seconds(candidate.end)} 秒`,item,'highlight-time');
+    text('small',`来自场景 ${sceneNumber(s)}/${ss.length}（${seconds(s.start)}–${seconds(s.end)} 秒）`,item);
+    text('p',s.cloud?.events?.[0]?.description||s.cloud?.description||'仅本地画质候选，没有读图内容判断。',item);
+    text('p','推荐理由：'+(s.cloud?.evaluation.reason||'本地美学和质量得分较高，不代表内容是亮点。'),item);
+    const buttons=document.createElement('div');buttons.className='actions';
+    const playButton=text('button','播放这段亮点',buttons);playButton.onclick=()=>playRange(candidate);
+    const verify=text('button','查看对应场景',buttons);verify.onclick=()=>navigate('all',s.id);
+    const decision=text('button',kept(candidate)?'不采用':'恢复候选',buttons);decision.dataset.decision=candidate.id;decision.setAttribute('aria-pressed',String(!kept(candidate)));
+    decision.onclick=()=>{reviewDecisions.set(candidate.id,!kept(candidate));render()};item.append(buttons);body.append(item);
+   }
+  }else{
+   text('h3','结论说明',body);text('p',withDescription[0]?.cloud.evaluation.reason||'没有取得对应读图描述，不能将本地标签和画质分冒充已完成的内容评价。你仍可播放完整素材进行人工核对。',body);
+   if(withDescription.length&&withDescription.length<ss.length)text('p',`只评价了 ${withDescription.length}/${ss.length} 个场景，不能断言整个素材没有亮点。`,body);
+  }
+  const allScenes=document.createElement('details');text('summary',`展开 ${ss.length} 个场景与描述`,allScenes);
+  for(const s of ss){text('p',`场景 ${sceneNumber(s)} · ${seconds(s.start)}–${seconds(s.end)} 秒：${s.cloud?.description||readState(s)}`,allScenes);const inspect=text('button','细查场景 '+sceneNumber(s),allScenes);inspect.onclick=()=>navigate('all',s.id);}body.append(allScenes);
+  const tools=document.createElement('details');tools.className='card-tools';const successful=Object.keys(toolNames).filter(n=>ss.every(s=>field(s,n))).length;
+  text('summary',`工具详情：${Object.keys(toolNames).length} 项 · ${successful} 项全场景成功 · ${Object.keys(toolNames).length-successful} 项需检查`,tools);
+  text('p','工具结果用于解释和核对，优先级低于上面的素材结论与亮点理由。选择场景查看每项真实返回；未检出目标也是返回结果。',tools);
+  const choose=document.createElement('select');choose.setAttribute('aria-label','选择工具结果所属场景');for(const s of ss){const option=document.createElement('option');option.value=s.id;option.textContent=`场景 ${sceneNumber(s)} · ${seconds(s.start)}–${seconds(s.end)}s`;choose.append(option)}tools.append(choose);
+  const toolBody=document.createElement('div');tools.append(toolBody);
+  const showTools=()=>{const s=scenes.get(choose.value);toolBody.replaceChildren();makeTable(toolBody,['工具','是否成功','本场景返回结果','说明'],Object.keys(toolNames).map(name=>{const info=toolInfo(s,name);return [toolNames[name],info.status,info.result,info.note]}));for(const name of Object.keys(toolNames)){const detail=text('button',toolNames[name]+' 帧级详情',toolBody);detail.onclick=()=>navigate('all',s.id,name)}};
+  choose.onchange=showTools;tools.addEventListener('toggle',()=>{if(tools.open&&!toolBody.childElementCount)showTools()});body.append(tools);
+  card.append(body);wall.append(card);
+ }
+ parent.append(wall);
+}
+function montageTotal(){return sum(montageQueue.map(row=>row.end-row.start))}
+function montagePrefix(index){return sum(montageQueue.slice(0,index).map(row=>row.end-row.start))}
+function updateMontageProgress(){
+ if(!montageQueue.length)return;
+ const video=$('montagePlayer'),row=montageQueue[montageIndex],total=montageTotal();
+ const progress=montageFinished?total:montagePrefix(montageIndex)+Math.max(0,Math.min(row.end-row.start,video.currentTime-row.start));
+ $('montageSeek').max=total;if(!montageSeeking){$('montageSeek').value=progress;$('montageClock').textContent=`${progress.toFixed(1)} / ${total.toFixed(1)} 秒`}
+ $('montageToggle').textContent=montageFinished?'从头重播':video.paused?'播放':'暂停';
+ $('montagePrev').disabled=montageIndex===0;$('montageNext').disabled=montageIndex===montageQueue.length-1;
+ for(const [index,button] of [...$('montageList').querySelectorAll('button')].entries())button.classList.toggle('active',index===montageIndex);
+}
+function loadMontageClip(index,autoplay=true,offset=0){
+ if(index<0||index>=montageQueue.length)return;
+ const token=++montageToken,video=$('montagePlayer'),row=montageQueue[index],url=fullVideo(row.video);
+ montageIndex=index;montageAdvancing=true;montageFinished=false;video.pause();
+ $('montagePosition').textContent=`第 ${index+1}/${montageQueue.length} 段 · 素材 ${videoNumber(row.video)} · 场景 ${sceneNumber(scenes.get(row.id))} · 原视频 ${seconds(row.start)}–${seconds(row.end)} 秒`;
+ $('montageMessage').textContent='正在准备区间预览…';
+ const ready=()=>{
+  if(token!==montageToken||!$('montageDialog').open)return;
+  video.currentTime=Math.max(0,Math.min(row.start+offset,video.duration-.01));
+  montageAdvancing=false;$('montageMessage').textContent='临时顺序播放，保留各片段原声音；切换时可能有短暂缓冲。';
+  if(autoplay)video.play().catch(error=>{$('montageMessage').textContent='浏览器未自动播放，请点“播放”。'+error.message});
+  updateMontageProgress();
+ };
+ if(video.src===url&&video.readyState>=1)ready();else{video.addEventListener('loadedmetadata',ready,{once:true});video.src=url;video.load()}
+ const next=montageQueue[index+1],preload=$('montagePreload');
+ if(next&&next.video!==row.video){preload.src=fullVideo(next.video);preload.load()}else{preload.removeAttribute('src');preload.load()}
+ updateMontageProgress();
+}
+function advanceMontage(){
+ if(montageAdvancing||montageFinished)return;
+ $('montagePlayer').pause();
+ if(montageIndex+1<montageQueue.length)loadMontageClip(montageIndex+1,true);
+ else{montageFinished=true;$('montageMessage').textContent='已从头到尾播放完全部采用候选。';updateMontageProgress()}
+}
+function montageTick(){
+ if(!$('montageDialog').open)return;
+ const video=$('montagePlayer'),row=montageQueue[montageIndex];
+ if(row&&!video.paused&&!montageAdvancing&&video.currentTime>=row.end-.01)advanceMontage();
+ updateMontageProgress();montageFrame=requestAnimationFrame(montageTick);
+}
+function openMontage(path=null){
+ montageQueue=acceptedCandidates(path).map(row=>({...row}));
+ if(!montageQueue.length){$('status').textContent='没有采用的亮点候选可以播放。';return}
+ pauseOthers(null);$('montageList').replaceChildren();
+ $('montageTitle').textContent=`${path?'素材 '+videoNumber(path)+' 亮点':'全部亮点'}临时合集 · ${montageQueue.length} 段 · ${montageTotal().toFixed(1)} 秒`;
+ for(const [index,row] of montageQueue.entries()){
+  const button=text('button',`${index+1}. 素材 ${videoNumber(row.video)} · ${seconds(row.start)}–${seconds(row.end)} 秒`,$('montageList'));
+  text('small',`来自场景 ${sceneNumber(scenes.get(row.id))} · ${row.video}`,button);
+  button.onclick=()=>loadMontageClip(index,true);
+ }
+ $('montageDialog').showModal();loadMontageClip(0,true);if(montageFrame!==null)cancelAnimationFrame(montageFrame);montageFrame=requestAnimationFrame(montageTick);
+}
+$('playMontage').onclick=()=>openMontage();
+$('closeMontage').onclick=()=>$('montageDialog').close();
+$('montageDialog').addEventListener('close',()=>{++montageToken;$('montagePlayer').pause();$('montagePreload').removeAttribute('src');$('montagePreload').load();if(montageFrame!==null)cancelAnimationFrame(montageFrame);montageFrame=null});
+$('montagePlayer').addEventListener('play',()=>{pauseOthers($('montagePlayer'));updateMontageProgress()});
+$('montagePlayer').addEventListener('ended',()=>{const row=montageQueue[montageIndex];if(row&&$('montagePlayer').currentTime>=row.end-.05)advanceMontage()});
+$('montagePlayer').addEventListener('error',()=>{$('montageMessage').textContent='当前代理视频加载失败，请切换下一段或关闭后重试。';montageAdvancing=false});
+$('montageToggle').onclick=()=>{
+ const video=$('montagePlayer');
+ if(montageFinished)loadMontageClip(0,true);
+ else if(video.paused)video.play().catch(error=>{$('montageMessage').textContent=error.message});
+ else video.pause();updateMontageProgress();
+};
+$('montagePrev').onclick=()=>loadMontageClip(montageIndex-1,true);
+$('montageNext').onclick=()=>loadMontageClip(montageIndex+1,true);
+$('montageMute').onclick=()=>{const video=$('montagePlayer');video.muted=!video.muted;$('montageMute').textContent=video.muted?'取消静音':'静音'};
+$('montageFullscreen').onclick=()=>$('montagePlayer').requestFullscreen?.().catch(error=>{$('montageMessage').textContent=error.message});
+$('montageSeek').addEventListener('input',()=>{montageSeeking=true;$('montageClock').textContent=`${Number($('montageSeek').value).toFixed(1)} / ${montageTotal().toFixed(1)} 秒`});
+$('montageSeek').addEventListener('change',()=>{
+ const target=Number($('montageSeek').value),wasPlaying=!$('montagePlayer').paused;
+ montageSeeking=false;
+ let remaining=target,index=0;while(index<montageQueue.length-1&&remaining>montageQueue[index].end-montageQueue[index].start){remaining-=montageQueue[index].end-montageQueue[index].start;index++}
+ loadMontageClip(index,wasPlaying,Math.min(remaining,montageQueue[index].end-montageQueue[index].start-.01));
+});
+function makeTable(parent,headings,records){
+ const wrap=document.createElement('div');wrap.className='tool-wrap';const table=document.createElement('table');table.className='tool-table';
+ const head=document.createElement('thead'),tr=document.createElement('tr');for(const value of headings)text('th',value,tr);head.append(tr);table.append(head);
+ const body=document.createElement('tbody');for(const values of records){const row=document.createElement('tr');for(const value of values)text('td',String(value),row);body.append(row);}table.append(body);wrap.append(table);parent.append(wrap);return body;
+}
+function renderTools(s,parent){
+ text('h3','二级：本场景各工具的完整结果',parent);
+ text('p','所有工具逐项列出：没有检测到目标、跳过转写、未推理和运行失败分别标明。点击“细节”看逐帧 / 时间段，不必阅读原始 JSON。',parent);
+ const wrap=document.createElement('div');wrap.className='tool-wrap';
+ const table=document.createElement('table');table.className='tool-table';table.id='sceneToolTable';
+ const head=document.createElement('thead'),hr=document.createElement('tr');for(const title of ['工具 / 模型','执行状态','结果摘要','限制 / 未完成原因','耗时 / 细节'])text('th',title,hr);head.append(hr);table.append(head);
+ const body=document.createElement('tbody');
+ for(const [name,title] of Object.entries(toolNames)){
+  const info=toolInfo(s,name),row=document.createElement('tr');row.dataset.tool=name;const model=document.createElement('td');text('strong',title,model);text('small',DATA.report.modules[name]?.model||name,model);row.append(model);
+  text('td',info.status,row,info.result==='没有模型结果'?'error':'');text('td',info.result,row);text('td',info.note,row);
+  const action=document.createElement('td');text('small',info.seconds===null?'无推理耗时':`${info.seconds.toFixed(3)}s · 缓存`,action);const button=text('button','细节',action);button.onclick=()=>{
+   selectedTool=name;const params=new URLSearchParams({view,scene:s.id,tool:name});history.pushState(null,'','#'+params.toString());renderToolDetails(s);
+   $('toolDetails').scrollIntoView({block:'start',behavior:'auto'});
+  };row.append(action);body.append(row);
+ }
+ table.append(body);wrap.append(table);parent.append(wrap);
+ const detail=document.createElement('section');detail.className='tool-detail';detail.id='toolDetails';detail.hidden=!selectedTool;parent.append(detail);renderToolDetails(s);
+}
+function renderToolDetails(s){
+ const parent=$('toolDetails');parent.replaceChildren();parent.hidden=!selectedTool;if(!selectedTool)return;
+ const name=selectedTool,d=field(s,name),info=toolInfo(s,name);text('h3',toolNames[name]+' · 数据细节',parent);text('p',info.status+'：'+info.result,parent);text('p',info.note,parent);
+ if(!d){text('pre',info.error,parent);return}
+ if(name==='places'){
+  makeTable(parent,['匹配场景','模型分数'],d.matches.map(m=>[translate(m.label),m.model_score]));
+  text('p','模型来源：'+(DATA.report.modules.places.source_url||'官方 PyTorch 权重'),parent);
+  text('p','权重 SHA-256：'+DATA.report.modules.places.sha256,parent);
+  if(DATA.report.modules.places.original_download_error)text('p','原始 HTTPS 下载错误：'+DATA.report.modules.places.original_download_error,parent);
+  return;
+ }
+ if(name==='clip'){const records=[];for(const [group,items] of Object.entries(d.groups)){for(const item of items)records.push([({scene:'场景',content:'内容',appearance:'画面外观'})[group]||group,translate(item.label),item.label,item.similarity]);}makeTable(parent,['类别','匹配标签','原始提示词','相似度（不是概率）'],records);return}
+ if(['yolo','face','nima','laion','clipiqa'].includes(name)){
+  const records=s.frames.map((frame,index)=>{
+   if(name==='yolo')return [index+1,seconds(frame.time)+'s',Object.entries(d.per_frame[index]||{}).map(([k,v])=>`${translate(k)} ×${v}`).join('；')||'未检测到已知类别'];
+   if(name==='face'){const f=d.frames[index];return [index+1,seconds(frame.time)+'s',`${f.faces} 张人脸`,f.smile_signals.map(n=>n.toFixed(3)).join(' / ')||'无可用微笑线索'];}
+   return [index+1,seconds(frame.time)+'s',d.per_frame[index]];
+  });makeTable(parent,name==='face'?['采样帧','原视频时间','人脸数','微笑线索（非情绪）']:['采样帧','原视频时间','模型原始结果'],records);return;
+ }
+ if(name==='audio'){
+  if(!d.has_audio)return;
+  if(d.speech_regions.length)makeTable(parent,['语音区域','片段相对时间','原视频时间'],d.speech_regions.map((r,i)=>[i+1,`${seconds(r.start)}–${seconds(r.end)}s`,`${seconds(s.start+r.start)}–${seconds(s.start+r.end)}s`]));
+  else text('p','VAD 已运行：没有检测到语音区域。',parent);
+  text('p',`平均 RMS ${d.rms_mean}；峰值 ${d.peak}；节拍候选 ${d.tempo_candidate_bpm} BPM。这里没有音乐存在性判定。`,parent);
+  text('p','节拍候选时间（片段相对秒数）：'+(d.beat_times.map(seconds).join('、')||'未检出'),parent);return;
+ }
+ if(name==='whisper'){
+  if(d.transcript.length)makeTable(parent,['片段相对时间','原视频时间','转写文本'],d.transcript.map(r=>[`${seconds(r.start)}–${seconds(r.end)}s`,`${seconds(s.start+r.start)}–${seconds(s.start+r.end)}s`,r.text]));
+  else text('p',`原始原因：${d.reason||'模型返回空文本'}。没有文本不等于没有执行检查。`,parent);
+ }
+}
+function openSheet(id){
+ const s=scenes.get(id);$('sheetTitle').textContent=label(s)+' · 完整拼图';
+ $('sheetLarge').src=media(id,'contact');$('sheetLarge').alt=label(s)+' 完整九帧拼图';$('sheetDialog').showModal();
+}
+function renderSheets(list){
+ const parent=$('sheetsPanel');parent.replaceChildren();text('h2',`拼图总览 · ${list.length} 张`,parent);
+ text('p','拼图生成和模型描述是两件事。下面展示已生成的真实拼图；即使模型读取受限，你仍可在网页中查看、放大。',parent);
+ for(const path of videoNames){
+  const entries=list.filter(r=>r.video===path);if(!entries.length)continue;
+  text('h3',`素材 ${videoNumber(path)} · ${entries.length} 张拼图`,parent);
+  const grid=document.createElement('div');grid.className='sheet-grid';
+  for(const row of entries){const s=scenes.get(row.id),card=document.createElement('figure');card.className='sheet-card';
+   const image=document.createElement('img');image.src=media(s.id,'contact');image.alt=label(s)+' 九帧拼图';image.loading='lazy';image.onclick=()=>openSheet(s.id);card.append(image);
+   text('figcaption',label(s),card);text('span','拼图已生成',card,'tag good');
+   text('span',readState(s),card,'tag '+(s.cloud?'good':'warn'));
+   const show=text('button','查看完整拼图',card);show.onclick=()=>openSheet(s.id);
+   const detail=text('button','查看场景信息',card);detail.onclick=()=>navigate('all',s.id);grid.append(card);
+  }parent.append(grid);
+ }
+}
+function openCompare(a,b){
+ if(player)player.pause();$('compareContent').replaceChildren();
+ for(const id of [a,b]){const s=scenes.get(id),r=rows.find(r=>r.id===id),box=document.createElement('div');text('h3',label(s),box);const v=document.createElement('video');v.controls=true;v.preload='metadata';v.playsInline=true;v.src=media(id,'preview');v.poster=media(id,'cover');v.onplay=()=>{for(const other of $('compare').querySelectorAll('video'))if(other!==v)other.pause()};box.append(v);text('p',description(s),box);text('p',`${r.candidate?'候选':'浏览窗口'} ${seconds(r.start)}–${seconds(r.end)}s · ${scoreLabel(r)}`,box);$('compareContent').append(box)}
+ $('compare').showModal();
+}
+$('closeCompare').onclick=()=>$('compare').close();$('compare').addEventListener('close',()=>{for(const v of $('compare').querySelectorAll('video'))v.pause()});
+for(const id of ['review','all','sheets','best','table'])$(id).onclick=()=>navigate(id);
+window.addEventListener('popstate',applyRoute);window.addEventListener('hashchange',applyRoute);
+$('closeSheet').onclick=()=>$('sheetDialog').close();
+$('search').oninput=render;$('videoFilter').onchange=render;$('resultFilter').onchange=render;$('recalculate').onclick=()=>{if(recalculate())render()};
+$('export').onclick=()=>{const result={schema:1,source:'local_ranking_of_cached_vision_and_local_signals',weights:weights(),threshold:Number($('threshold').value),duration:Number($('duration').value),path_mode:'relative_to_video_folder',clips:acceptedCandidates().map(r=>({...r,description:scenes.get(r.id).cloud?.description})),review_decisions:rows.filter(r=>r.candidate).map(r=>({id:r.id,video:r.video,adopted:kept(r)})),note:'拼图粗定位，不是逐帧剪辑；本页审片选择仅进入导出，不改动原有用户标注。'};const url=URL['createObjectURL'](new Blob([JSON.stringify(result,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='vlog-highlight-suggestions.json';a.click();setTimeout(()=>URL['revokeObjectURL'](url),1000)};
+for(const path of videoNames){const option=document.createElement('option');option.value=path;option.textContent=`素材 ${videoNumber(path)} · ${path}`;$('videoFilter').append(option)}
+const evaluated=DATA.report.segments.filter(s=>s.cloud).length,blocked=DATA.report.segments.filter(s=>s.cloud_status==='image_reader_blocked').length;
+const localComplete=DATA.report.segments.filter(s=>Object.keys(toolNames).every(name=>field(s,name))).length;
+$('localSourceSummary').textContent=`${DATA.report.segments.length} 个场景中 ${localComplete} 个的 ${Object.keys(toolNames).length} 项本地结果齐全。下面本地分数、物体、场景、音频都来自这些工具，不依赖我的读图意见。`;
+$('visionSourceSummary').textContent=`只来自我实际看到的九宫格。${evaluated} 张读入成功；${blocked} 张读取请求被工具拒绝。拒绝不是漏发任务，也没有后台排队任务。`;
+$('notice').textContent=`${videoNames.length} 个素材 · ${DATA.report.segments.length} 张拼图 · 本地分析齐全 ${localComplete} 个场景 · 我成功读图 ${evaluated} 张 · 工具拒绝读取 ${blocked} 张。拒绝的请求没有把图片提供给模型，所以这次没有读图描述与主观意见；不是下面的本地工具缺结果。${DATA.module_note}`;
+$('usage').textContent='模型只参与拼图描述与评价，重算、过滤、取段与播放均在本地。当前对话平台未提供本步骤 input / output / total token 和费用回执，均记为未知；未另发付费模型 API 请求。该 HTML 含私有预览与拼图，请勿公开上传。';
+if(DATA.token_estimates){
+ const estimate=DATA.token_estimates,values=Object.values(estimate.estimates);
+ const range=key=>{const counts=values.map(v=>v[key].mean).filter(n=>n!==null);return counts.length?`${Math.round(Math.min(...counts))}–${Math.round(Math.max(...counts))}`:'未知'};
+ const panel=document.createElement('section');panel.className='panel';panel.style.padding='14px';panel.style.marginTop='12px';
+ text('h3','每张九宫格的文字输出 token 估算',panel);
+ text('p',`以 ${estimate.completed_sheets} 张已完成描述的拼图为样本：纯描述平均约 ${range('description_only')} token；完整描述、事件、评价、不确定项 JSON 平均约 ${range('structured_caption')} token。`,panel);
+ text('p',`另 ${estimate.excluded_incomplete_sheets} 张未完成描述，不计入平均值。估算使用 cl100k_base / o200k_base 两种参考编码，不是当前模型实际用量；不含图片输入、提示词、聊天历史、推理和开发工具上下文。`,panel);
+ text('p','当前全量描述任务仍未完成：这些统计不能视为全量交付或总消耗。',panel);
+ $('usage').append(panel);
+}
+recalculate();applyRoute();
+</script></body></html>

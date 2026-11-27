@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频片段属性实验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#182331;font:15px/1.6 system-ui,sans-serif}header,main{max-width:1280px;margin:auto;padding:24px}h1{font-size:27px;margin:0}p{margin:8px 0;color:#526173}.panel,article{background:white;border:1px solid #dde3e9;border-radius:12px;padding:18px;margin-bottom:18px}.settings{display:flex;gap:16px;flex-wrap:wrap}label{display:grid;gap:4px;font-size:13px}input{width:105px;padding:7px;border:1px solid #abb7c3;border-radius:5px}button{padding:9px 16px;border:0;border-radius:6px;background:#1964b4;color:white;cursor:pointer}button:disabled{opacity:.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}article{margin:0;min-width:0}img{width:100%;max-height:470px;object-fit:contain;background:#eef1f4}video{width:100%;max-height:430px;object-fit:contain;background:#eef1f4}summary{cursor:pointer;color:#1964b4}pre{overflow:auto;max-height:360px;background:#f4f5f7;padding:12px;font-size:12px}h2{font-size:17px;overflow-wrap:anywhere}.badge{display:inline-block;padding:3px 8px;border-radius:6px;background:#edf2fa;margin-right:5px;font-size:12px}.candidate{border-color:#188267}.warn{color:#9a540b}#status{white-space:pre-wrap}@media(max-width:760px){.grid{grid-template-columns:1fr}header,main{padding:16px}}
+</style>
+<header><h1>视频片段属性实验</h1><p>本地特征 + 拼图描述与评价 → 本地加权 → 候选取段。不调用模型重新选片，不生成成片。</p></header>
+<main>
+<section class="panel"><strong>筛选参数</strong><p>分数是未经校准的启发式信号，不是高光概率。缺失且权重大于 0 的信号会阻止自动入选；可把该项设为 0 试跑纯本地筛选。</p>
+<form id="settings"><div class="settings" id="weights"></div>
+<div class="settings" style="margin-top:14px">
+<label>候选阈值<input id="threshold" type="number" min="0" max="1" step=".05" value=".55"></label>
+<label>最长取段 / 秒<input id="duration" type="number" min=".5" max="30" step=".5" value="4"></label>
+<label>事件前后余量 / 秒<input id="padding" type="number" min="0" max="5" step=".1" value=".4"></label>
+<button id="recalculate">本地重算</button><button id="export" type="button">导出候选 JSON</button>
+</div></form><p id="status" role="status">正在读取本地属性…</p><p id="usage"></p></section>
+<section id="cards" class="grid"></section>
+</main>
+<script>
+const names={aesthetics:'美学组（NIMA / LAION）',quality:'画面质量（CLIP-IQA）',action:'动作清晰度（云端）',distinctiveness:'视觉独特性（云端）',smile:'微笑线索（非情绪）',speech:'语音占比（非内容价值）'};
+let report,ranking,requestId=0;
+const $=id=>document.getElementById(id);
+const text=(tag,value,parent)=>{const el=document.createElement(tag);el.textContent=value;parent.append(el);return el};
+const mediaURL=path=>'/'+path.split('/').map(encodeURIComponent).join('/');
+function render(){
+ $('cards').replaceChildren();
+ const byId=new Map(report.segments.map(s=>[s.id,s]));
+ for(const row of ranking.rows){
+  const s=byId.get(row.id),card=document.createElement('article');card.classList.toggle('candidate',row.candidate);
+  text('h2',s.video,card);text('span',row.candidate?'候选':'待检查 / 未入选',card).className='badge';
+  text('span',`分数 ${row.score??'未知'} · 信号覆盖 ${(row.coverage*100).toFixed(0)}%`,card).className='badge';
+  text('p',`原片段 ${s.start.toFixed(2)}–${s.end.toFixed(2)} 秒；建议 ${row.start.toFixed(2)}–${row.end.toFixed(2)} 秒`,card);
+  text('p',row.method==='center_window_unverified'?'暂用片段居中窗口，未定位动作边界。':'根据拼图事件粗定位，未验证逐帧切点。',card).className='warn';
+  if(row.missing.length)text('p','缺失信号：'+row.missing.map(k=>names[k]).join('、'),card).className='warn';
+  const img=document.createElement('img');img.src=mediaURL(s.contact_sheet);img.alt='按原视频时间排列的采样拼图';img.loading='lazy';card.append(img);
+  const video=document.createElement('video');video.src=mediaURL(s.preview);video.controls=true;video.preload='metadata';video.playsInline=true;card.append(video);
+  video.addEventListener('play',()=>{for(const other of document.querySelectorAll('video'))if(other!==video)other.pause()});
+  const play=document.createElement('button');play.type='button';play.textContent='播放候选取段';play.onclick=()=>{video.currentTime=row.start-s.start;video.play().catch(e=>{$('status').textContent=e.message})};card.append(play);
+  video.ontimeupdate=()=>{if(!video.paused&&video.currentTime>=row.end-s.start)video.pause()};
+  text('p',s.cloud?s.cloud.description:(s.cloud_status==='image_reader_blocked'?'当前图片入口拦截，模型未看到该拼图；没有编造描述。':'云端描述与评价：未分析 / 无有效缓存。'),card);
+  if(s.cloud)text('p',s.cloud_source==='current_conversation_visual_model'?'评价来源：当前对话模型直接读取拼图。':'评价来源：独立云端 API。',card);
+  if(s.cloud)text('p',s.cloud.evaluation.reason+'；不确定项：'+s.cloud.uncertain.join('、'),card);
+  const details=document.createElement('details');text('summary','展开属性、模块状态和分数贡献',details);
+  text('pre',JSON.stringify({signals:s.signals,contributions:row.contributions,fields:s.fields,cloud:s.cloud,cloud_status:s.cloud_status,cloud_source:s.cloud_source},null,2),details);card.append(details);$('cards').append(card);
+ }
+ $('status').textContent=`${ranking.rows.length} 个片段，${ranking.rows.filter(r=>r.candidate).length} 个候选。重算只在本地执行，参数尚未保存。`;
+}
+async function load(){
+ const response=await fetch('/api/dossiers');if(!response.ok)throw Error('读取属性失败');
+ const payload=await response.json();report=payload.report;ranking=payload.ranking;
+ for(const [key,value] of Object.entries(ranking.weights)){
+  const label=text('label',names[key],$('weights'));const input=document.createElement('input');
+  input.id='w-'+key;input.type='number';input.min=0;input.max=10;input.step=.5;input.value=value;label.append(input);
+ }
+ const usage=payload.usage;
+ $('usage').textContent=usage.agent_analysis
+  ?`当前对话模型：已看到并评价 ${usage.agent_analysis.images_visible} 张拼图，${usage.agent_analysis.images_blocked_by_reader} 张被图片入口拦截；本步骤 input / output / total token 和费用均未知，平台未提供回执。额外独立 API 请求：${usage.agent_analysis.additional_api_requests}。`
+  :`独立云端调用：${usage.status}；实际 API token：${usage.actual_tokens??'未知'}；实际费用：${usage.actual_cost_usd==null?'未调用 / 未取得': '$'+usage.actual_cost_usd.toFixed(6)}。开发对话 token 不在这个台账中。`;
+ render();
+}
+$('settings').onsubmit=async e=>{
+ e.preventDefault();const current=++requestId;$('recalculate').disabled=true;
+ try{
+  const settings={weights:Object.fromEntries(Object.keys(names).map(k=>[k,Number($('w-'+k).value)])),threshold:Number($('threshold').value),duration:Number($('duration').value),padding:Number($('padding').value)};
+  const response=await fetch('/api/rank',{method:'POST',headers:{'Content-Type':'application/json','X-Vlog-Local':'1'},body:JSON.stringify(settings)});
+  const result=await response.json();if(!response.ok)throw Error(result.error);
+  if(current===requestId){ranking=result.ranking;report=result.report;render()}
+ }catch(error){$('status').textContent=error.message}finally{$('recalculate').disabled=false}
+};
+$('export').onclick=()=>{
+ if(!ranking)return;
+ const result={schema:1,path_mode:'relative_to_video_folder',settings:ranking,clips:ranking.rows.filter(r=>r.candidate)};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='candidate-highlights.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+load().catch(error=>{$('status').textContent=error.message});
+</script>
+</html>

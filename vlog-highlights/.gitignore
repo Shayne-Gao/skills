@@ -1,0 +1,8 @@
+.venv/
+.runtime/
+.models/
+__pycache__/
+*.pyc
+dependency-lock.txt
+# Legacy local debug runner; requires a stopped diagnostic session.
+scripts/check_browser.py

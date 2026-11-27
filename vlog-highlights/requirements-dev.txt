@@ -1,0 +1,2 @@
+# Optional native browser regression tests; not needed for selecting videos.
+playwright>=1.50,<2

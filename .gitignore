@@ -9,6 +9,13 @@ taiwu_builder/*.tsbuildinfo
 !travel-planner/template.html
 !travel-planner/template_intl.html
 !taiwu_builder/index.html
+!vlog-highlights/assets/index.html
+!vlog-highlights/assets/experiment.html
+!vlog-highlights/assets/report.html
+vlog-highlights/.venv/
+vlog-highlights/.models/
+vlog-highlights/.runtime/
+vlog-highlights/dependency-lock.txt
 .DS_Store
 __pycache__/
 html_demo/
